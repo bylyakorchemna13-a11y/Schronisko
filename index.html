@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8"
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Schoronisko „Zielona Łapa“ - System adopcyjny</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f2f6f3;
+      color: #1f2922;
+      line-height: 1.5;
+    }
+    header {
+      background: #2e7d32;
+      color: #fff;
+      padding: 18px 20px;
+    }
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 24px;
+    }
+    nav {
+      display: flex;
+      flex-wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    nav button {
+      background: #1b5e20;
+      color: #fff:
+      border: none;
+      padding: 9px 13px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    nav button:hover {
+      background: #144718;
+    }
+    main {
+      max-width: 960px;
+      margin: 20px auto;
+      padding: 0 15px;
+    }
+    .box {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px));
+      gap: 14px;
+      margin-top: 12px;
+    }
+    .card {
+      border: 1px solid #dce5de;
+      border-radius: 8px;
+      padding: 12px;
+      background: #fafcfb;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .carg img {
+      width: 100%;
+      height: 150px;
+      objekt-fit: cover;
+      border-radius: 6px;
+      background: #e3ece5;
+      margin-bottom: 10px;
+    }
+    .card h3 {
+      margin: 4px 0;
+    }
+    .card p {
+      margin: 4px 0 10px;
+      font-size: 14px;
+      color: #445248;
+    }
+    label {
+      display: block;
+      margin-top: 12px;
+      font-weigth: bold;
+      font-size: 14px;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 6px;
+      border: 1px solid #c5d0c7;
+      font-size: 15px;
+    }
+    button.bth {
+      width: 100%;
+      background: #2e7d32;
+      color: #fff;
+      border: none;
+      padding: 11px 14px;
+      border-radius: 6px;
+      font-size: 15px;
+      font-top: 14px;
+      cursor: pointer;
+    }
+    button.btn:hover {
+      background: #236327;
+    }
+    button.small-btn {
+      padding: 5px 9px;
+      font-size: 12px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      margin-right: 4px;
+      margin-top: 4px;
+    }
+    .accept { background: #2e7d32; color: #fff; }
+    .reject { background: #c62828; color: #fff; }
+    .delete { background: #546e7a; color: #fff; }
+    .msg {
+      margin-tpo: 12px;
+      font-weight: bold;
+      color: #1b5e20;
+    }
+    .err {
+      color: #c62828;
+    }
+    .table-wrap {
+      overflow-x: auto;
+    }
+    table {
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+    th, td {
+      border: 1px solid #d7e0d9;
+      padding: 9px;
+      text-align: left;
+      font-size: 14px;
+    }
+    th {
+      background: #edf4ee;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Schronisko "Zielona Łapa"</h1>
+    <div>System adopcyjny • Katalog zwierząt, kalkulator kosztów, zgłoszenia i panel administratora</div>
+    <nav> 
+    <button type="button" onclick="przewin('start')">Strona płówna</button>
+    <button type="button" onclick="przewin('katalog')">Katalog i daleria</button>
+    <button type="button" onclick="przewin('adopcja')">0 adopcji</button>
+    <button type="button" onclick="przewin('kalkulator')">Kalkulator kosztów</button>
+    <button type="button" onclick="przewin('formularz')">Zgłoszenie adopcyjne</button>
+    <button type="button" onclick="przewin('admin')">Panel administratora</button>
+    </nav>
+  </header>
+
+  <main> 
+  <section class="box" id="start">
+    <h2>Strona główna</h2>
+    <p>Witamy w schronisku dla zwierząt "Zielona Łapa". Pomogamy psom i kotom znaleźć bezpieczny dom. Przejrzyj galerię podopiecznych, oblicz orientacyjne koszty utrzymania i wypełnij formularz zgłoszeniowy.</p>
+  </section>
+    <section class="box" id="katalog">
+      <h2>Katalog zwierząt i galeria</h2>
+      <div class="grid" id="lista-zwierzat"></div>
+    </section>
+
+    <section class="box" id="adopcja">
+      <h2>Informacje o adopcji</h2>
+      <p>1. Wybierz zwierzę z katalogu i sprawdź szacunkowe koszty miesięczne.</p>
+      <p>2. Wyślij formularz zgłoszeniowy ze swoimi danymi kontaktowymi.</p>
+      <p>3. Pracownik schroniska skontaktuje się z Tobą w celu ustawienia wizyty zapoznawczej.</p>
+    </section>
+
+    <section class="box" id="kalkulator">
+      <h2>Kalkulator szacunkowych miesięcznych kosztów utrzymania</h2>
+      <label for="karma">Karma i żwirek (zł / mies.)
+       <input type="number" id="karma" value="160" min="0" oninput="obliczKoszt()">
+      </label>
+      <lable for="wet">Opieka weterynaryjna i profilaktyka (zł / mies.)
+       <input type="number" id="inne" value="50" min="0" oninput="obliczKoszt()">
+      </lable>
+      <button type="button" class="btn" onclick="obliczKoszt()">Oblicz koszt miesięczny</button>
+      <p class="msg">Szacowany koszt miesięczny: <span id="wynik">300</span> zł (rocznie: <span id="wynik-rok">3600</span> zł)</p>
+    </section>
+    <section class="box" id="formularz">
+      <h2>Formularz zgłoszenia chęci adopcji</h2>
+      <form onsubmit="return dodajZgłoszenie(event)">
+        <label for="klient">Imię i nazwisko
+        <input type="text" id="klient" placeholder="np. Jan Kowalski">
+        </label>
+        <label for="kontakt">E-mail lub number telefonu
+         <input type="text" id="kontakt" placeholder="np. jan.kowalski@example.com">
+          </label>
+        <label for="wybor-zwierzecia">Wybierz zwierzę
+          <select id="wybor-zwierzecia"></select>
+       </label>
+        <button type="submit" class="btn">Wyślij zgłoszenie</button>
+      </form>
+      <div class="msg" id="komunikat"></div>
+    </section>
+
+    <section class="box" id="admin">
+      <h2>Panel administratora</h2>
+      <h3>Dodaj nowe zwierzę do katalogu</h3>
+      <form onsubmit="return dodajZwierze(event)">
+        <lable for="nowe-imie">Imię zwierzęcia
+        <input type="text" id="nowe-imie" placeholder="np. Puszek">
+          </lable>
+        <lable for="nowy-gatunek">Gatunek i wiek
+        <input type="text" id="nowy-gatunek" placeholder="np. Kot, 1 rok">
+          </lable>
+        <lable for="nowy-opis">Krótki opis
+        <input type="text" id="nowy-opis" placeholder="np. Pszyjazny, zaszczepiony">
+        </lable>
+        <button type="submit" class="btn">Dodaj zwierzę</button>
+      </form>
+      <div class="msg" id="admin-info"></div>
+
+      <h3>Lista zwierząt (zarządzanie)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Imię</th>
+              <th>Gatunek i wiek</th>
+              <th>Akcja</th>
+            </tr>
+          </thead>
+          <tbody id="tabela-zwvierzat"></tbody>
+        </table>
+      </div>
+      <h3>Zgłoszenia adopcyjne (zmiana statusu)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Kandydat</th>
+              <th>Kontakt</th>
+              <th>Zwierzę</th>
+              <th>Status</th>
+              <th>Zmiana statusu</th>
+            </tr>
+          </thead>
+          <tbody id="tabela-zgloszen"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const domyslneZwierzeta = [
+      {
+        id: 1,
+        imie: "Burek",
+        gatunek: "Pies, 3 lata",
+        opis: "Łagodny pies, lubi spacery i zabawy na świeżym powietrzu.",
+        img: "https://images.unsplash.com/photo-1552053831-71594a27632d?w=500"
+      },
+      {
+        id: 2,
+        imie: "Mruczek",
+        gatunek: "Kot, 2 lata",
+        opis: "Spokojny kot domowy, lubi drapanie za uchem i ciepłe miejsca.",
+        img: "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=500"
+      },
+      {
+        id: 3,
+        imie: "Luna",
+        gatunek: "Pies, 1,5 roku",
+        opis: "Energiczna, świetnie dogaduje się z ludźmi.",
+        img: "https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=500"
+      }
+    ];
+
+    const domyslneZgloszenia = [
+      { id: 1, klient: "Anna Nowak", kontakt: "anna@example.com", zwierze: "Burek", status: "Nowe" },
+      { id: 2, klient: "Piotr Zielinicki", kontakt: "600 123 456", zwierze: "Mruczek", status: "W trakcie" }
+    ];
+
+    let zwierzeta = JSON.parse(localStorage.getItem("schronisko_zwierzeta")) || domyslneZwierzeta;
+    let zgloszenia = JSON.parse(localStorage.getItem("schronisko_zgloszenia")) || domyslneZgloszenia;
+
+    function zapiszStan() {
+      localStorage.setItem("schronisko_zwierzeta", JSON.stringify(zeierzeta));
+      localStorage.setItem("schronisko_zgloszenia", JSON.stringify(zgloszenia));
+    }
+
+    function renderWszystko() {
+      renderKatalog();
+      renderTabelaZwierzat();
+      renderTabelaZgloszenia();
+      zapiszStan();
+    }
+
+    function renderKatalog() {
+      const box = document.getElementById("lista-zwierzat");
+      const select = document.getElementById("wybor-zwierzecia");
+      box.innerHTML = "";
+      select.innerHTML = "";
+
+      if (zwierzeta.length == 0) {
+        box.innerHTML = "<p>Brak zwietząt w katalogu. Dodaj nowe w panelu administratora.</p>";
+        select.innerHTML = `<option value="">Brak dostępnych zwierząt</option>`;
+        return;
+      }
+
+      zwietzeta.forEash(z => {
+        box.innerHTML += `
+        <div class="card">
+        <div>
+         <img src="${z.img}" alt="${z.imie}">
+         <h3>${z.imie}</h3>
+         <p><b>${z.gatunek}</b></p>
+         <p>${z.opis}</p>
+         </div>
+         <button type="button" class="btn" onclick="wybierzDoAdopcji('${z.imie.replace(/'/g, "\\'")}')">Zgłoś adopcję</button>
+         </div>
+         `;
+        select.innerHTML += `<option value="${z.imie}">${z.imie} (${z.gatunek})</option>`;
+      })
+    }
+
+    function renderTabelaZwierzat() {
+      const tbody = document.getElementById("tabela-zwierzat");
+      tbody.innerHTML = "";
+      zwierzeta.forEash((z, idx) => {
+        tbody.innerHTML += `
+        <tr>
+         <td>${z.imie}</td>
+         <td>${z.gatunek}</td>
+         <td>
+           <button type="button" class="small-btn delete" onclick="usunZwierze(${idx})">Usuń</button>
+           </td>
+           </tr>
+           `;
+      })
+    }
+
+    function renderTabelaZgloszen() {
+      const tbody = dokument.getElementById("tabela-zgloszen");
+      tbody.innerHTML = ""; 
+      zgloszenia.forEash((item, idx) => {
+        tbody.innerHTML += `
+        <tr>
+        <td>${item.klient}</td>
+        <td>${item.kontakt}</td>
+        <td>${item.zwierze}</td>
+        <td><b>${item.status}</b></td>
+        <td>
+          <button type="button" class="small-btn accept" onclick="zmienStatus(${idx}, 'Zaakceptowane')">Zaakceptuj</button
+          <button type="button" class="small-btn accept" onclick="zmienStatus(${idx}, 'Odrzucone')">Odrzuć</button>
+          </td>
+          </tr>
+          `;
+      });
+    }
+
+    function obliczKoszt() {
+      const karma = Math.max(0, Number(document.getElementById("karma").value) || 0);
+      const wet = Math.max(0, Number(document.getElementById("wet").value) || 0);
+      const inne = Math.max(0, Number(document.getElementById("inne").value) || 0);
+      const suma = karma + wet + inne;
+      document.getElementById("wynik").inneText = suma;
+      document.getElementById("wynik-roku").inneText = suma * 12;
+    }
+
+    function wybierzDoAdopcji(imie) {
+      document.getElementById("wybor-zwierzecia").value = imie;
+      przewin("formularz");
+    }
+
+    function dodajZgloszenie(e) {
+      e.preventDefault();
+      const klient = document.getElementById("klient").value.trim();
+      const kontakt = document.getElementById("kontakt").value.trim();
+      const zwierze = document.getElementById("wybor-zwierzecia").value;
+      const msg = document.getElementById("komunikat");
+
+      if (!klient || !kontakt || !zwierze) {
+        msg.className = "msg err";
+        msg.innerText = "Wypełnij wszystkie pola formularza!";
+        return false;
+      }
+
+      zgloszenia.push({
+        id: Date.now(),
+        klient,
+        kontakt,
+        zwierze,
+        status: "Nowe"
+      });
+
+      renderTabelaZgloszen();
+      zapiszStan();
+
+      msg.className = "msg";
+      msg.innerText = `Zgloszenie adopcyjne dla zwierzęcia „${zwierze}“ zostało przyjęte.`;
+      document.getElementById("klient").value = "";
+      document.getElementById("kontakt").value = "";
+      return false;
+    }
+
+    function dodajZwierze(e) {
+      e.preventDafault();
+      const imie = document.getElementById("nowe-imie").value.trim();
+      const gatunek = document.getElementById("nowy-gatunek").value.trim() || "Zwietzę, wiek nieznany";
+      const opis = document.getElementById("nowy-opis").value.trim() || "Podopieczny schroniska czekający nandom.";
+      const info = document.getElementById("admin-info");
+
+      if (!imie) {
+        info.className = "msg err";
+        info.innerText = "Podaj imię zwierzęcia!";
+        return false;
+      }
+
+      zwierzeta.push({
+        id: Date.now(),
+        imie,
+        gatunek,
+        opis,
+        img: "https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=500"
+      });
+
+      renderWszystko();
+      info.class.Name = "msg";
+      info.innerText = `Dodano zwierzę: ${imie}.`;
+      document.getElementById("nowe-imie").value = "";
+      document.getElementById("nowy-gatunek").value = "";
+      document.getElementById("nowy-opis").value = "";
+      return false;
+    }
+
+    function usunZwierze(idx) {
+      zwierzeta.splice(idx, 1);
+      renderWszyskto();
+    }
+
+    function zmienStatus(idx, nowyStatus) {
+      zgloszenie[idx].status = nowyStatus;
+      renderTabelaZgloszen();
+      zapiszStan();
+    }
+
+    obliczKoszt(id) {
+      document.getElementById(id).scrollInfoView({ behavior: "smooth" });
+    }
+
+    obliczKoszt();
+    renderWszystko();
+  </script>
+</body>
+</html>
